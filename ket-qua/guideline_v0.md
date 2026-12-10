@@ -11,7 +11,7 @@
   - `Cyclist`: 1.2–2.2 × 0.5–1.1 × 1.3–2.0
 
 ## 2. Quy tắc đo được (Rule ID)
-- **[R-ChillCungAi-1] Hướng đầu xe (`yaw`):** Mũi tên hướng hộp phải chỉ đúng đầu vật thể (đối chiếu đèn pha/đèn hậu trên ảnh camera). Sai lệch cho phép `≤ 30°`; lệch `> 90°` tính là **ngược đầu** (mức nặng).
+- **[R-ChillCungAi-1] Hướng đầu xe (`yaw`):** Quy ước hướng đầu của mọi phương tiện (kể cả xe ego) là `-y`, luôn đối chiếu ảnh camera để mũi tên chỉ đúng đầu xe. Sai lệch cho phép `≤ 30°`; lệch `> 90°` tính là **ngược đầu** (mức nặng).
 - **[R-ChillCungAi-2] Đáy hộp chạm mặt đường (`z`):** Hạ nguyên khối hộp ở góc nhìn `Side` sao cho đáy chạm hàng điểm mặt đường tại vị trí vật, sai số `≤ 0.20 m` (không kéo riêng cạnh đáy làm méo chiều cao).
 - **[R-ChillCungAi-3] Che khuất (`occluded`):** Bật `occluded = True` khi vật bị che từ **15–20%** thân trở lên trên camera hoặc mất mảng điểm rõ ở một phần thân; dùng phần kích thước chuẩn của loại vật để suy rộng hộp, không co hộp theo phần nhìn thấy.
 - **[R-ChillCungAi-4] Vật thưa điểm ở xa:** Vật trong khoảng `30–50 m` có ít nhất `≥ 3` điểm LiDAR (hoặc thấy rõ hình dạng trên camera) vẫn phải gán hộp; nếu hoàn toàn không xác định được biên, ghi ca chờ phân xử trong nhật ký/QC5. Không gán hộp lên tường, cây, cột điện hoặc cụm nhiễu mặt đất.
