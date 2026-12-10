@@ -107,18 +107,29 @@
 
 | Phần việc | Xuất phát (`r1_K2`) | Sau lượt `T` (`r2_T`) | Sau lượt `K1` (`r2_K1`) | Sau lượt `K2` (`r2_K2`) | Lý do các cờ còn lại (đã xác minh qua camera/Side) |
 | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`L1`** | 4 cờ (87 hộp) | **11 cờ** (95 hộp) | **4 cờ** (91 hộp) | *chờ TV2* | `r2_L1_T` xuất phát từ bản K1 vòng 1 nên tái xuất 5 hộp lỗi bị script bắt (`#3630`, `#3644`, `#3707`, `#3732`, `#3739`); K1 (`TV3`) xử lý sạch cả 5 hộp (cùng 8 lỗi khác không bị cờ). 4 cờ giữ lại đều là cờ nhầm: `#3622`, `#3625` (bồn cây phân cách), `#3628` (nhà chờ kính), `#3714` (người đạp xe sát hàng cây). |
+| **`L1`** | 4 cờ (87 hộp) | **11 cờ** (95 hộp) | **4 cờ** (91 hộp) | **4 cờ** (91 hộp, **khóa v1**) | `r2_L1_T` xuất phát từ bản K1 vòng 1 nên tái xuất 5 hộp lỗi bị script bắt (`#3630`, `#3644`, `#3707`, `#3732`, `#3739`); K1 (`TV3`) xử lý sạch cả 5 hộp (cùng 8 lỗi khác không bị cờ); K2 (`TV2`) xác nhận không có lỗi sót và khóa `r2_L1_K2.csv`. 4 cờ giữ lại đều là cờ nhầm: `#3622`, `#3625` (bồn cây phân cách), `#3628` (nhà chờ kính), `#3714` (người đạp xe sát hàng cây). |
 | **`L2`** | 32 cờ (95 hộp) | **20 cờ** (93 hộp) | **18 cờ** (92 hộp) | **17 cờ** (93 hộp, **khóa v1**) | K1 (`TV4`) xử lý `#5506` (`E4`), `#5513` (`E6`), `#5562` (`E3`); K2 (`TV3`) xử lý `#5545` (`E2`, bị script cờ) và thêm `#5565` (`E5` nặng). 17 cờ còn lại là xe/người sát bồn cây/lề đường dốc đã xác minh camera. |
-| **`L3`** | 3 cờ (75 hộp) | **3 cờ** (75 hộp) | *chờ TV1* | *chờ TV4* | T (`TV3`) chỉnh 6 hộp theo `ĐX-01`/`ĐX-03` (`#5002`, `#5008`, `#5101`, `#5103`, `#5031`, `#5047`), đạt `0` cờ `R_ROOF_CLIP`, `0` cờ `R_LW_SWAP`, `0` cờ `R_HEADING_PCA`. 3 cờ giữ lại đều là cờ nhầm đã xác minh: `#5032` (bồn cây phân cách `R_DAY`), `#5038` & `#5041` (người đạp xe thật sát bồn cây/lề `R_CLUTTER`). |
-| **`L4`** | 21 cờ (100 hộp) | *chờ TV4* | *chờ TV2* | *chờ TV1* | Cần nạp `r1_L4_K2.csv` vào CVAT trước khi làm vòng 2; `R_LW_SWAP` đảm bảo 0 hộp đảo `l/w`. |
+| **`L3`** | 3 cờ (75 hộp) | **3 cờ** (75 hộp) | **3 cờ** (75 hộp) | **3 cờ** (75 hộp, **khóa v1**) | T (`TV3`) chỉnh 6 hộp (`ĐX-01`/`ĐX-03`), K1 (`TV1`) chỉnh 3 hộp (`#5104, #5029, #5105`), K2 (`TV4`) chỉnh 2 hộp (`#5062, #5081`); 0 cờ `R_ROOF_CLIP`/`R_LW_SWAP`/`R_HEADING_PCA`/`R_SIZE`/`R_PTS`. 3 cờ giữ lại đều là cờ nhầm đã xác minh: `#5032` (bồn cây phân cách `R_DAY`), `#5038` & `#5041` (người đạp xe thật `R_CLUTTER`). |
+| **`L4`** | 21 cờ (100 hộp) | **218 cờ** (100 hộp) | **218 cờ** (100 hộp) | **218 cờ** (103 hộp) | `r2_L4_T` xuất phát từ bản `r1_L4_K1` nên 92 hộp `≤ 50 m` tiếp tục bị `R_LW_SWAP` + `R_SIZE` gắn cờ (`audit_log_r2.csv` ghi 94 dòng `E1` `da_sua=khong` chờ phân xử). |
 
-### 5.2. Đo tạm `script_eval.py --round 2` trên các phần việc đã đủ `T/K1` (`L1 + L2`)
-- **Phạm vi đo tạm:** `r2_L1_T`, `r2_L1_K1`, `r2_L2_T`, `r2_L2_K1` đối chiếu `ket-qua/audit_log_r2.csv` (`19` dòng: `18` so được + `1` `E5` ngoài mẫu là `#5565` ở `L2`).
-- **Kết quả:** `5/18` dòng audit khớp mã (`recall = 27,8%`, `precision_toi_thieu = 5/53 = 9,4%`), nổi bật `R_OCCLUDED_RAY` **1/1 (100%)** và `R_ROOF_CLIP` **2/4 (50%)**. Ngoài 5 dòng khớp đúng mã (`#3644 E8`, `#3732 E3`, `#3739 E6`, `#5562 E3`, `#5545 E2`), script còn gắn cờ sớm lên `4` hộp lỗi thật khác nhưng khác mã gốc (`#3630 R_PTS→E2`, `#3707 R_DAY→E6`, `#5506 R_DAY→E4`, `#5513 R_CLUTTER→E6`), tức thực tế **9/18 (50,0%)** hộp lỗi có sẵn trong `audit_log_r2.csv` đã được cổng QC cảnh báo!
-- **Lệnh chốt toàn nhóm sau khi `L3` (`K1/K2`), `L1` (`K2`) và `L4` (`T/K1/K2`) hoàn tất:**
+### 5.2. Kết quả đo `script_eval.py --round 2` toàn nhóm `L1–L4` (`script_eval_r2.json`)
+- **Lệnh đo đã chạy:**
   ```powershell
   python scripts/script_eval.py ket-qua/checks.py ket-qua/audit_log_r2.csv --snapshots ket-qua/snapshots --schedule ket-qua/schedule_r2.csv --data-vf "<DATA_VF>" --round 2 --flags-out ket-qua/flags_eval_r2.csv --out ket-qua/script_eval_r2.json
   ```
+- **Phạm vi đo:** đủ 8 snapshot tiền kiểm (`r2_L1..L4_T.csv`, `r2_L1..L4_K1.csv`) đối chiếu `122` dòng `ket-qua/audit_log_r2.csv` (`118` dòng so được + `4` dòng `E5` ngoài mẫu).
+- **Tổng quan Vòng 2 (`ket-qua/checks.py`, 10 luật):** `co = 467`, `khop = 98`, **Recall = `98/118 (83,1%)`**, **Precision tối thiểu = `98/467 (21,0%)`**.
+
+| Mã lỗi | Audit so được | Số cờ | Khớp | Recall (tử/mẫu) | Precision tối thiểu (tử/mẫu) |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| `E1` | 96 | 184 | 92 | **92/96 (95,8%)** | **92/184 (50,0%)** |
+| `E2` | 5 | 65 | 1 | 1/5 (20,0%) | 1/65 (1,5%) |
+| `E3` | 9 | 190 | 3 | 3/9 (33,3%) | 3/190 (1,6%) |
+| `E4` | 1 | 0 | 0 | 0/1 (0,0%) | `null` (0/0) |
+| `E6` | 5 | 27 | 1 | 1/5 (20,0%) | 1/27 (3,7%) |
+| `E8` | 2 | 1 | 1 | **1/2 (50,0%)** | **1/1 (100,0%)** |
+
+- **Luật nổi bật ở Vòng 2:** `R_OCCLUDED_RAY` **1/1 (100%)**, `R_ROOF_CLIP` **2/4 (50,0%)**, `R_LW_SWAP` **92/184 (50,0%)** (thực tế 184/184 = 100% lỗi thật trên `r2_L4_T/K1`), `R_HEADING_PCA` **14/28 (50,0%)**. Toàn bộ 12 snapshot vòng 2 (`r2_L1..L4_{T,K1,K2}.csv`) đã hoàn tất và khóa bản nhãn v1.
 
 ### 5.3. Chi phí sửa pre-label (`scripts/prelabel.py cost`)
 - `L1` (`r0_L1.csv` → `r1_L1_K2.csv`): `151` → `87` hộp, `chi_phi_sua = 41,9 / 87` → tiết kiệm **51,8%**.

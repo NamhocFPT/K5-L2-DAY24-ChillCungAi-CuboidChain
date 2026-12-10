@@ -44,7 +44,10 @@
   - **Sửa 4 hộp còn điểm nóc `> 0,10 m` (`ĐX-03`):** `s01f06 #5002` (`h 1,38→1,56, z -1,16→-1,07`, ôm trọn 19 điểm nóc), `#5008` (`h 1,78→1,92, z -0,70→-0,63`, ôm trọn 13 điểm nóc), `#5101` (`h 2,37→2,53, z -1,08→-1,00`, ôm trọn 5 điểm nóc), `#5103` (`h 3,05→3,17, z -0,28→-0,22`, ôm trọn 6 điểm nóc). Đạt **0 hộp có điểm cắt nóc `> 0,10 m`** trên toàn bộ `L3`.
   - **Sửa 2 hộp sai đáy cục bộ (`ĐX-01`):** `s01f26 #5031` (`z -1,35→-1,48, h 1,70→1,94`, đưa đáy `-2,20→-2,45 m` khớp nền `-2,50 m` và không cắt nóc `-0,48 m`), `s01f36 #5047` (`z -0,93→-1,13`, đưa đáy `-1,67→-1,87 m` khớp nền `-1,87 m`).
   - **Quét `cam07`/`cam08` & cụm LiDAR chưa có hộp `≤ 30 m` (`ĐX-04`):** xác minh đủ 6/6 frame, **0 vật bị sót (`E5`)** và **0 hộp đảo `l < w` (`ĐX-06`)**.
-- **Cổng QC `ket-qua/checks.py` trên `r2_L3_T.csv`:** còn đúng **3 cờ** (`s01f26 #5032` `E2/R_DAY` do bồn cây phân cách; `#5038` & `#5041` `E6/R_CLUTTER` là người đạp xe thật sát bồn cây/lề) — 100% đã xác minh là cờ nhầm qua camera + Side; **0 cờ** `R_ROOF_CLIP`, `R_LW_SWAP`, `R_HEADING_PCA`, `R_SIZE`, `R_PTS`, `R_DAY_WIDE`. Sẵn sàng bàn giao cho K1 (`TV1`) và K2 (`TV4`).
+- **Cổng QC `ket-qua/checks.py` trên `r2_L3_T → r2_L3_K1 → r2_L3_K2` (đã khóa v1):**
+  - Lượt `K1 (TV1)` kiểm trên `r2_L3_T.csv` → xuất `r2_L3_K1.csv` (75 hộp, 3 dòng `audit_log_r2.csv`): chỉnh 2 hộp cắt nóc nhẹ `E3` (`s01f16 #5104` Bus `h 3,15→3,30`, `s01f26 #5029` Car `h 1,54→1,70`) và bật `occluded=1` cho `s01f26 #5105` Pedestrian (`E8`, bị đầu xe `#5028` che >30% trên `cam08`).
+  - Lượt `K2 (TV4)` kiểm trên `r2_L3_K1.csv` → xuất **`r2_L3_K2.csv` (75 hộp, khóa v1 của `L3`)**, ghi 2 dòng `audit_log_r2.csv`: hạ đáy 2 xe xanh (`s01f46 #5062` và `s01f56 #5081`, `E2`, đáy lơ lửng `+0,19–0,20 m` trên nền `-1,85 m`).
+  - Cả 3 snapshot vòng 2 giữ nguyên **3 cờ nhầm** đã xác minh qua camera/Side (`#5032`, `#5038`, `#5041`); **0 lỗi nặng**, **0 cờ** `R_ROOF_CLIP`, `R_LW_SWAP`, `R_HEADING_PCA`, `R_SIZE`, `R_PTS`, `R_DAY_WIDE`.
 
 ### 2.2. Vai K1 phần `L1` (`r2_L1_T.csv` → `r2_L1_K1.csv` + `audit_log_r2.csv`)
 - Kiểm tra toàn bộ **95 cuboid** trong `r2_L1_T.csv` (11 cờ cổng QC) bằng đối chiếu LiDAR Side/BEV và 7 camera; phát hiện bản `r2_L1_T` xuất phát từ bản K1 vòng 1 (cộng thêm 5 hộp mới `#3983–#3987`, trong đó 4 hộp đúng và `#3986` là thân cây sơn trắng) nên 8 lỗi từng sửa ở K2 vòng 1 bị quay về bản cũ.
@@ -71,7 +74,7 @@
   - **Recall:** tăng từ **`2/140` (1,4%)** (starter) lên **`119/140` (85,0%)** (gấp 60×).
   - **Precision tối thiểu:** tăng từ **`2/265` (0,8%)** (starter) lên **`119/519` (22,9%)** (gấp 29×; trên `L1+L3` sạch đạt `27/49 = 55,1%`).
   - Luật mạnh nhất: `R_ROOF_CLIP` (**5/7 = 71,4%**), `R_LW_SWAP` (**92/184 = 50,0%** theo audit, thực tế **184/184 = 100%** lỗi thật), `R_HEADING_PCA` (**14/28 = 50,0%**, thực tế **28/28 = 100%**), `R_OCCLUDED_RAY` (**1/2 = 50,0%**, thực tế **2/2 = 100%**).
-- **Đo tạm Vòng 2 (`L1 + L2`, 18 dòng so được + 1 `E5`):** `5/18` khớp đúng mã (`R_OCCLUDED_RAY` **100%**, `R_ROOF_CLIP` **50%**); tính cả cờ khác mã gốc, cổng QC đã cảnh báo sớm **9/18 (50,0%)** hộp lỗi có sẵn. Đã cập nhật đầy đủ trong `ket-qua/script_report.md`.
+- **Đo Vòng 2 đầy đủ 4 phần việc `L1–L4` (`ket-qua/script_eval_r2.json`, `ket-qua/flags_eval_r2.csv`):** `118` dòng so được + `4` `E5` ngoài mẫu → **Recall = `98/118 (83,1%)`**, **Precision tối thiểu = `98/467 (21,0%)`** (`R_OCCLUDED_RAY` **100%**, `R_ROOF_CLIP` **50,0%**, `R_LW_SWAP` **50,0%**). Đã cập nhật đầy đủ trong `ket-qua/script_report.md`.
 
 ---
 
@@ -82,4 +85,4 @@
 | **Điểm yếu Vòng 1 (Tác giả `L3`)** | Lỗi `E3` (cắt nóc khi hạ đáy `z`) chiếm `6/14` tổng lỗi của `L3` (trong đó `4/7 = 57,1%` lỗi `nguon_loi = T`, tương đương **`0,53` lỗi `E3` / 10 hộp**). |
 | **Hành động đo được ở Vòng 2** | Kiểm lại nắp hộp ở view Side (`≤ 0,10 m`, `ĐX-03`) sau mọi chỉnh `z` và bắt buộc chạy `ket-qua/checks.py` (`R_ROOF_CLIP`) trước khi xuất `r2_L3_T.csv`. |
 | **Mục tiêu đã chốt trước Vòng 2** | Giảm số lỗi `E3` trên `L3` từ `6` xuống `≤ 2` (`member_report_v0.md`) / tỷ lệ lỗi `E3` tác giả giảm từ `0,53` xuống `0,00` lỗi / 10 hộp. |
-| **Trạng thái sau lượt `T` Vòng 2 (`r2_L3_T.csv`)** | Đã chủ động xử lý sạch `4/4` hộp còn điểm nóc `> 0,10 m` (`#5002, #5008, #5101, #5103`) + `2/2` hộp sai đáy (`#5031, #5047`) → **0/75 hộp cắt nóc `> 0,10 m`** và **0 cờ `R_ROOF_CLIP`** trước khi bàn giao; chờ `TV1` (K1) và `TV4` (K2) xác nhận để chốt số Vòng 2 vào `member_report_v1.md`. |
+| **Kết quả Vòng 2 (đã khóa `r2_L3_K2.csv`)** | Tổng lỗi `L3` giảm từ **`14` → `5` (`-64,3%`)** (`0` lỗi nặng); lỗi **`E3` của `L3` giảm từ `6` → `2`** (tỷ lệ lỗi `E3` trên 10 hộp giảm từ `0,80` → `0,27`; riêng `E3` nguồn `T` giảm từ `4/75 = 0,53` → `2/75 = 0,27` lỗi/10 hộp) → **đạt 100% mục tiêu `E3 ≤ 2` trong `member_report_v0.md`** (`(2 − 6)/(2 − 6) = 1,00`). |
