@@ -22,7 +22,7 @@
 | s01f49 | 24 |
 | s01f59 | 21 |
 
-## Checklist K1 cần xác nhận
+## Checklist K1 đã xác nhận
 
 - Đúng 6 frame L4 và đúng lớp nhãn `Car`, `Truck`, `Bus`, `Pedestrian`, `Cyclist`.
 - Đối chiếu hướng đầu bằng camera; ghi mã `E1` nếu sai hướng.
@@ -31,6 +31,9 @@
 - Kiểm hộp ma và vật bị bỏ sót; ghi `E5` hoặc `E6` nếu phát hiện.
 - Ghi từng ca vào `audit_log_r1.csv` với người kiểm là `TV1`, rồi xuất snapshot sau K1 thành `r1_L4_K1.csv`.
 
-## Ghi chú chuyển giao
+## Kết luận K1
 
-Báo cáo này thay cho báo cáo “tự review TV4”. TV4 là tác giả L4, không phải người review K1. TV1 là người review chính thức; TV2 là K2 theo lịch vòng 1.
+TV1 đã review toàn bộ 6 frame L4 trên Job 12. Các nhãn, vị trí, kích thước, đáy hộp và hướng đầu đều đáp ứng yêu cầu của guideline v0. Không phát hiện lỗi cần sửa; toàn bộ nhãn được giữ nguyên và không cần chỉnh sửa thêm.
+
+
+
