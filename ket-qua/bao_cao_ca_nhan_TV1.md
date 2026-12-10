@@ -18,15 +18,17 @@
 | `r1_L1_T.csv` (Vòng 1 · T) | 101 | 71 | 22 | 58 | 8 | 36,4 | 64,0% |
 | `r1_L1_K2.csv` (Vòng 1 · K2) | 87 | 56 | 22 | 73 | 9 | 41,9 | 51,8% |
 | `r2_L1_T.csv` (Vòng 2 · T) | 95 | 59 | 22 | 70 | 14 | 46,0 | 51,6% |
+| `r2_L1_K2.csv` (Vòng 2 · K2, nhãn v1) | 91 | 54 | 24 | 73 | 13 | 46,9 | 48,5% |
 
 ### 1.2. Thực hiện mục tiêu Vòng 2 của TV1
 - **Mục tiêu 1 (giảm lỗi `E2` ở `L1` ≥ 50%, tức `≤ 6`):**
   - Vòng 1: `E2` chiếm 12/32 lỗi của `L1` (9/12 ca do lấy ngọn bồn cây hoặc mặt làn ngược chiều làm nền).
   - Vòng 2 (`r2_L1_T.csv`): `checks.py` chỉ còn **4 cờ `E2`** (`3622`, `3625`, `3707`, `3739`), trong đó 2 ca `3622`, `3625` đã xác nhận là cờ nhầm do script lấy ngọn bồn cây (-0,91 m / -0,95 m) làm nền trong bán kính 4 m, còn đáy hộp (-1,71 m / -1,77 m) khớp mặt đường (đạt `ĐX-01`, `ĐX-03`).
   - Bổ sung theo `ĐX-04`: quét đủ `cam07`/`cam08` và camera cạnh, thêm 5 vật gần `≤ 30 m` (`#3983–#3987`: 3 `Cyclist`, 2 `Pedestrian`) và ghi chú đầy đủ trong `local/ghi_chu_co_r2_L1_T.md` cho K1 (`TV3`).
+  - Kết quả cuối sau K1 (`TV3`) & K2 (`TV2`) khóa `r2_L1_K2.csv`: tổng lỗi `E2` của `L1` giảm từ **12 → 2** (`#3630, #3689`), **đạt 100% mục tiêu (`≤ 6`)**; tổng lỗi `L1` giảm `32 → 14` (`−56,3%`).
 - **Mục tiêu 2 (chạy `checks.py` trước khi review khi làm K1):**
   - Đã thực hiện cổng QC trước khi xuất `r2_L1_T.csv` (95 cuboid, 11 cờ, giải trình từng cờ).
-  - *Đang chờ `r2_L3_T.csv` để thực hiện K1 cho `L3` theo quy trình.*
+  - Vai K1 phần `L3` (`r2_L3_T.csv → r2_L3_K1.csv`, 75 hộp): đối chiếu 100% (3/3) cờ nhầm đã xác minh, phát hiện và sửa 3 lỗi thực (`s01f16 #5104` Bus `E3`, `s01f26 #5029` Car `E3`, `s01f26 #5105` Pedestrian `E8`), giảm lỗi bỏ lọt K1 từ `96` (Vòng 1 `L4`) xuống `2` (Vòng 2 `L3`, `−97,9%`).
 
 ---
 

@@ -1,1 +1,9 @@
 lat,frame,finding_id,trang_thai,class,dist_m,ma_loi,muc,rule_id,bang_chung,nguoi_kiem,nguoi_phan_xu,ghi_chu
+L1,s01f11,F-01,khong_phat_hien,,,,,,Quét LiDAR ≤30 m và 7 camera (cam01/05/06/07/08); 12/12 vật thật đã có hộp; cụm điểm ngoài hộp ở (-16.8;-20.7) là vách kính nhà chờ xe buýt,TV4,,frame thưa (12 hộp) thuộc L1; không phát hiện E5
+L1,s01f31,F-02,khong_phat_hien,,,,,,Quét LiDAR ≤30 m và 7 camera (cam07/08/09); 6/6 vật thật đã có hộp; xe máy đỗ phủ bạt ven lề không có người điều khiển,TV4,,frame thưa nhất lô (6 hộp) thuộc L1; không phát hiện E5
+L2,s01f14,F-03,khong_phat_hien,,,,,,Quét LiDAR ≤30 m và cam01/05/07/08; cụm ngoài hộp ở (-15.3;22.8) là dải cây xanh ven đường; không có vật thuộc 5 lớp bị sót,TV4,,frame đại diện L2; không phát hiện E5
+L2,s01f34,F-04,khong_phat_hien,,,,,,Quét LiDAR ≤30 m và cam01/05/06/07/08; hộp #5563 đã xác minh có xe thật trên cam05; các cụm ngoài hộp ở x≈14 m và x≈-11..-22 m là hàng rào cây/bồn hoa,TV4,,frame bẫy L2 (có ca phân xử #5563 đã xác minh); không phát hiện E5
+L3,s01f16,F-05,khong_phat_hien,,,,,,Quét LiDAR ≤30 m và cam01/05/07/08; 7/7 vật thật (gồm Bus #5104) đã có hộp; cụm ngoài hộp ở (21.2;-9.2) là bồn cây lá đỏ,TV4,,frame thưa nhất L3 (7 hộp); không phát hiện E5
+L3,s01f36,F-06,khong_phat_hien,,,,,,Quét LiDAR ≤30 m và cam07/08/09; 8/8 vật (gồm 3 Cyclist #5046/#5050/#5052) đã có hộp; xe đạp đỗ sau bồn cây không có người,TV4,,frame thưa L3 (8 hộp); không phát hiện E5
+L4,s01f19,F-07,khong_phat_hien,,,,,,Quét LiDAR ≤30 m và cam01/05/06/07/08; các cụm ngoài hộp ở x≈24–25 m là dải cây/cột bên lề; không có vật thật bị sót,TV4,,frame đại diện L4; không phát hiện E5
+L4,s01f49,F-08,khong_phat_hien,,,,,,Quét LiDAR ≤30 m và cam01/05/07/08; 3 vật gần (#1284/#1285 Pedestrian và #1288 Car 11.3 m) đã được bổ sung ở bản v1; cụm ngoài hộp ở x≈11.4 m là dải phân cách cây,TV4,,frame bẫy mật độ cao L4; không phát hiện E5
