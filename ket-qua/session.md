@@ -28,6 +28,8 @@
 - `r0_L2.csv` lấy từ chính file pre-label đã nạp vào task 38, vì snapshot r0 chưa được xuất từ CVAT trước khi tác giả sửa.
 - Chi phí sửa L2 lượt T (r0 → r1_T): 18,6 (xóa 27, thêm 8, sửa 5; giữ 77); vẽ từ đầu 90 → tiết kiệm 79,3%.
 - L4: `r0_L4.csv` được tái tạo bằng PointPillars với `d14_116/best_config.json` trên đúng 6 frame L4 sau khi không tìm thấy pre-label gốc trên remote Day 14; cần ghi nhận đây là bản tái tạo nếu coach yêu cầu đối chiếu provenance.
+- L4: bản `r1_L4_T` đầu tiên lệch 1 frame (gán trên file idx 8, 18, …, 58); TV4 đã tạo lại task (Job 13) và xuất lại. Quy ước: `s01fXX = sorted(lidar/*.bin)[XX]`, đếm từ 0.
+- L4: `r1_L4_K1.csv` và bản `r1_L4_K2.csv` đầu (thêm 2 Pedestrian) do TV4 xuất từ CVAT trên máy mình. K2 (TV2) sửa tiếp trực tiếp trên `r1_L4_K2.csv`, không qua CVAT vì task nằm trên máy TV4: 94 hộp có l < w được đổi chỗ l/w và xoay yaw −90° (giữ nguyên tâm, z, h, footprint; #1197 đặt +y theo làn ngược chiều). `checks.py`: 126 → 21 cờ. Ghi 96 dòng audit lượt 3 (E1 ×94, E5 ×2). CVAT Job 13 chưa có các sửa này; vòng 2 cần nạp lại từ `r1_L4_K2.csv`.
 
 ## Vai phụ trách
 
