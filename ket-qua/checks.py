@@ -6,8 +6,9 @@ Keeps the 3 starter rules (R_DAY, R_SIZE, R_PTS) and adds 6 geometric/point-clou
   - R_CLUTTER      (E6): high mid-height surrounding clutter density (bushes/hedges/foliage ghosts)
   - R_OVERLAP      (E6): duplicate or heavily overlapping cuboids (BEV-IoU > 0.30)
   - R_ROOF_CLIP    (E3): large fraction of column points clipped above box top (height too small / box sunk)
-  - R_HEADING_PCA  (E1): PCA principal-axis misalignment (>30°) or same-lane 180° heading flip
-  - R_OCCLUDED_RAY (E8): close foreground cuboid blocks ≥85% of angular span while occluded=0
+  - R_HEADING_PCA  (E1): PCA principal-axis misalignment (>45°) or same-lane 180° heading flip
+  - R_LW_SWAP      (E1): directional vehicle/cyclist has l < w (90° heading/dimension swap, ĐX-06)
+  - R_OCCLUDED_RAY (E8): close foreground cuboid blocks ≥90% of angular span while occluded=0
 """
 
 import argparse
@@ -330,6 +331,13 @@ def rule_occluded_ray(box, ctx):
         inter = max(0.0, min(ba1, oa1) - max(ba0, oa0))
         if inter / b_width >= 0.90:
             return ["E8"]
+    return []
+
+
+def rule_lw_swap(box, ctx):
+    """Catch E1 90-degree heading/dimension swap when l < w on vehicles/cyclists (ĐX-06)."""
+    if box["cls"] in ("Car", "Truck", "Bus", "Cyclist") and box["l"] < box["w"]:
+        return ["E1"]
     return []
 
 

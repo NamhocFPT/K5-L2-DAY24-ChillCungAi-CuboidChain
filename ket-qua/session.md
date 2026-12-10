@@ -22,6 +22,17 @@
 | L3 | s01f06 s01f16 s01f26 s01f36 s01f46 s01f56 | TV3 | TV4 | TV1 |
 | L4 | s01f09 s01f19 s01f29 s01f39 s01f49 s01f59 | TV4 | TV1 | TV2 |
 
+## Lịch chuyền vòng 2 (`schedule_r2.csv`)
+
+Giữ nguyên tác giả và 6 frame của từng phần việc, đổi chỗ `K1 ↔ K2`, áp dụng `guideline_v1.md` (các đề xuất `ĐX-01` → `ĐX-06` đều đã được Coach duyệt trong `cr_form.csv`) và dùng `ket-qua/checks.py` (10 luật, bổ sung `R_LW_SWAP` theo `ĐX-06`) làm cổng QC trước khi chuyền lượt.
+
+| Phần việc | Frame | T | K1 vòng 2 | K2 vòng 2 |
+| --- | --- | --- | --- | --- |
+| L1 | s01f01 s01f11 s01f21 s01f31 s01f41 s01f51 | TV1 | TV3 | TV2 |
+| L2 | s01f04 s01f14 s01f24 s01f34 s01f44 s01f54 | TV2 | TV4 | TV3 |
+| L3 | s01f06 s01f16 s01f26 s01f36 s01f46 s01f56 | TV3 | TV1 | TV4 |
+| L4 | s01f09 s01f19 s01f29 s01f39 s01f49 s01f59 | TV4 | TV2 | TV1 |
+
 ## Ghi chú pre-label và snapshot
 
 - L2 (task CVAT 38): pre-label PointPillars (`best_config.json` Day 14) đã lọc hộp ma (xe ego, Cyclist dọc hàng rào, điểm tin cậy thấp, xe lơ lửng) và chuẩn hóa hướng phương tiện về `-y`: 209 → 109 hộp.
@@ -32,6 +43,8 @@
 - L4: `r1_L4_K1.csv` và bản `r1_L4_K2.csv` đầu (thêm 2 Pedestrian) do TV4 xuất từ CVAT trên máy mình. K2 (TV2) sửa tiếp trực tiếp trên `r1_L4_K2.csv`, không qua CVAT vì task nằm trên máy TV4: 94 hộp có l < w được đổi chỗ l/w và xoay yaw −90° (giữ nguyên tâm, z, h, footprint; #1197 đặt +y theo làn ngược chiều). `checks.py`: 126 → 21 cờ. Ghi 96 dòng audit lượt 3 (E1 ×94, E5 ×2). CVAT Job 13 chưa có các sửa này; vòng 2 cần nạp lại từ `r1_L4_K2.csv`.
 - L2 vòng 2: task CVAT 38 nằm trên máy TV2. Lượt T (TV2) và K1 (TV4) đều chạy trên CVAT máy TV2; các sửa được đề xuất bằng công cụ hỗ trợ (đối chiếu điểm LiDAR và ảnh camera), người phụ trách lượt xác nhận rồi ghi vào CVAT. Cổng QC `checks.py`: r1_L2_K2 32 cờ → r2_L2_T 20 cờ → r2_L2_K1 18 cờ → r2_L2_K2 17 cờ. K2 (TV3) cũng chạy trên CVAT máy TV2, thêm quét cụm điểm LiDAR chưa có hộp trong 30 m để tìm vật bị sót (E5). `r2_L2_K2.csv` là bản v1 của L2.
 - L4 vòng 2: `r2_L4_T` được làm từ bản vòng 1 trước khi sửa (`r1_L4_K1` + 2 Pedestrian), không từ `r1_L4_K2`, nên 94 hộp lại đổi chỗ l/w (`checks.py` 126 cờ). `r2_L4_K1.csv` do TV4 tự xuất, giống hệt T. TV4 giữ cách đặt hướng này; K2 (TV1) không đổi. K1 (TV2) ghi 94 dòng E1 `da_sua = khong` theo guideline_v1 R-ChillCungAi-1, không sửa snapshot; chờ Guideline owner/coach chốt.
+- L3 vòng 2 lượt T (TV3): xuất phát từ `r1_L3_K2.csv` (75 hộp), áp dụng `guideline_v1.md` (`ĐX-01`, `ĐX-03`, `ĐX-04`, `ĐX-06`): nâng `h` và `z` cho 4 hộp còn điểm nóc `>0,10 m` (`s01f06 #5002, #5008, #5101, #5103`), hạ đáy `z` sát mặt đường cho 2 xe (`s01f26 #5031`, `s01f36 #5047`), quét đủ `cam07`/`cam08` cả 6 frame (`0` lỗi `E5` bị sót). Cổng QC `checks.py`: `r2_L3_T.csv` còn 3 cờ (`s01f26 #5032` bồn cây phân cách `R_DAY`; `#5038` & `#5041` người đạp xe thật sát lề `R_CLUTTER`) — đều là cờ nhầm đã xác minh qua camera/Side; 0 cờ `R_ROOF_CLIP`, `R_LW_SWAP`, `R_HEADING_PCA`, `R_SIZE`, `R_PTS`. Sẵn sàng bàn giao cho K1 (`TV1`) và K2 (`TV4`).
+- L1 vòng 2 lượt K1 (TV3): `r2_L1_T.csv` (95 hộp, 11 cờ) được TV1 xuất từ CVAT ở trạng thái `r1_L1_K1` cộng thêm 5 hộp mới (`#3983–#3987`), nên 8 sửa của K2 vòng 1 bị quay về bản cũ. K1 (`TV3`) rà toàn bộ 95 hộp + quét `cam07`/`cam08`, xuất `r2_L1_K1.csv` (91 hộp) và ghi 14 dòng lượt 2 vào `audit_log_r2.csv`: xóa 4 hộp ma (`#3614` đảo giao thông, `#3707` gốc cây, `#3986` thân cây sơn trắng mới thêm, `#3739` bãi xe đạp không người), xoay lại 2 xe ngược đầu (`#3604`, `#3615`), sửa 5 ca cắt nóc (`#3607, #3608, #3644, #3674, #3732`), chỉnh 2 ca sai đáy (`#3630`, `#3689`) và bật `occluded=1` (`#3644`); giữ 4 hộp mới đúng (`#3983, #3984, #3985, #3987`). Cổng QC `checks.py`: `11 → 4` cờ (4 cờ còn lại `#3622, #3625, #3628, #3714` đều là cờ nhầm đã xác minh). Bàn giao `r2_L1_K1.csv` cho K2 (`TV2`).
 
 ## Vai phụ trách
 

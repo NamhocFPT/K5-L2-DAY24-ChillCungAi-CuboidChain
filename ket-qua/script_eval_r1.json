@@ -2,45 +2,49 @@
   "snapshot_da_chay": [
     "r1_L1_K1.csv",
     "r1_L1_T.csv",
+    "r1_L2_K1.csv",
+    "r1_L2_T.csv",
     "r1_L3_K1.csv",
-    "r1_L3_T.csv"
+    "r1_L3_T.csv",
+    "r1_L4_K1.csv",
+    "r1_L4_T.csv"
   ],
-  "audit_so_duoc": 45,
+  "audit_so_duoc": 140,
   "audit_ngoai_mau": {
-    "E5": 1
+    "E5": 10
   },
-  "co": 49,
-  "khop": 27,
-  "recall": 0.6,
-  "precision_toi_thieu": 0.551,
+  "co": 519,
+  "khop": 119,
+  "recall": 0.85,
+  "precision_toi_thieu": 0.229,
   "theo_ma_loi": {
     "E1": {
-      "audit": 2,
-      "co": 0,
-      "khop": 0,
-      "recall": 0.0,
-      "precision_toi_thieu": null
+      "audit": 96,
+      "co": 184,
+      "khop": 92,
+      "recall": 0.958,
+      "precision_toi_thieu": 0.5
     },
     "E2": {
       "audit": 18,
-      "co": 20,
+      "co": 97,
       "khop": 8,
       "recall": 0.444,
-      "precision_toi_thieu": 0.4
+      "precision_toi_thieu": 0.082
     },
     "E3": {
       "audit": 7,
-      "co": 6,
+      "co": 197,
       "khop": 5,
       "recall": 0.714,
-      "precision_toi_thieu": 0.833
+      "precision_toi_thieu": 0.025
     },
     "E6": {
-      "audit": 15,
-      "co": 21,
+      "audit": 16,
+      "co": 39,
       "khop": 13,
-      "recall": 0.867,
-      "precision_toi_thieu": 0.619
+      "recall": 0.812,
+      "precision_toi_thieu": 0.333
     },
     "E8": {
       "audit": 3,
@@ -52,19 +56,29 @@
   },
   "theo_luat": {
     "R_CLUTTER": {
-      "co": 18,
+      "co": 34,
       "khop": 13,
-      "precision_toi_thieu": 0.722
+      "precision_toi_thieu": 0.382
     },
     "R_DAY": {
-      "co": 13,
+      "co": 70,
       "khop": 2,
-      "precision_toi_thieu": 0.154
+      "precision_toi_thieu": 0.029
     },
     "R_DAY_WIDE": {
-      "co": 7,
+      "co": 27,
       "khop": 6,
-      "precision_toi_thieu": 0.857
+      "precision_toi_thieu": 0.222
+    },
+    "R_HEADING_PCA": {
+      "co": 28,
+      "khop": 14,
+      "precision_toi_thieu": 0.5
+    },
+    "R_LW_SWAP": {
+      "co": 184,
+      "khop": 92,
+      "precision_toi_thieu": 0.5
     },
     "R_OCCLUDED_RAY": {
       "co": 2,
@@ -72,14 +86,19 @@
       "precision_toi_thieu": 0.5
     },
     "R_PTS": {
-      "co": 3,
+      "co": 5,
       "khop": 0,
       "precision_toi_thieu": 0.0
     },
     "R_ROOF_CLIP": {
-      "co": 6,
+      "co": 7,
       "khop": 5,
-      "precision_toi_thieu": 0.833
+      "precision_toi_thieu": 0.714
+    },
+    "R_SIZE": {
+      "co": 190,
+      "khop": 0,
+      "precision_toi_thieu": 0.0
     }
   }
 }
