@@ -2,3 +2,5 @@ round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi
 2,L2,s01f34,5506,Car,TV2,TV4,2,E4,chinh,co,T,"cam07/cam08: trong hộp là người đi bộ ở cổng tòa nhà cách 22 m, không có ô tô; đổi Car→Pedestrian, hộp 0,6×0,6×1,6 m đặt tại cụm điểm người (-21,05; 5,30)",co
 2,L2,s01f34,5513,Car,TV2,TV4,2,E6,chinh,co,T,"hộp trên hàng rào cây bên trái cách 26 m: điểm chỉ cao 0,8 m trên nền, cam05/cam06 không thấy xe; đã xóa",co
 2,L2,s01f14,5562,Car,TV2,TV4,2,E3,chinh,co,T,"cắt nóc: điểm cao nhất +0,16 m trên nắp hộp -0,11 m (view Side); tăng h 1,55→1,85, giữ đáy -1,66",co
+2,L2,s01f24,5565,Cyclist,TV2,TV3,3,E5,nang,co,T,"người đi xe máy chờ ở vạch qua đường bên phải cách 7,6 m (cam07, cam08), cạnh Cyclist #5493, 541 điểm LiDAR; T và K1 bỏ sót; đã thêm hộp 1,8×0,75×1,65 m",khong
+2,L2,s01f54,5545,Car,TV2,TV3,3,E2,chinh,co,T,"LiDAR chỉ thấy nóc xe ở -0,36 m, nắp hộp ở +0,24 m (hộp cao hơn xe 0,6 m, đáy lơ lửng so với mặt đường ~-1,8 m); hạ z -0,49 → -1,08",co
