@@ -23,3 +23,25 @@ round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi
 1,L1,s01f51,3735,Cyclist,TV1,TV2,2,E6,chinh,co,PL,"cụm điểm đứng yên giữa frame 4-5 (ego nhích 0,2 m) trong khi người đạp xe thật đã rời chỗ; camera không thấy người; là bụi cây dải x≈31 m"
 1,L1,s01f51,3739,Cyclist,TV1,TV2,2,E2,chinh,co,PL,"đáy lơ lửng 0,3-0,7 m so với mặt làn ngược chiều thấp hơn, view Side"
 1,L1,s01f51,3740,Cyclist,TV1,TV2,2,E6,chinh,co,PL,"cụm điểm đứng yên giữa frame 4-5 (ego nhích 0,2 m) trong khi người đạp xe thật đã rời chỗ; camera không thấy người; là bụi cây dải x≈31 m"
+1,L1,s01f01,3604,Car,TV1,TV3,3,E1,nang,co,PL,"cam06 thấy rõ đèn pha và đầu xe hướng về ego (-x, ~179°), hộp ngược 180° (358.9°); xoay yaw về 178.9°"
+1,L1,s01f01,3615,Car,TV1,TV3,3,E1,nang,co,PL,cam06 cùng làn giao cắt hướng về ego (-x) như #3604 nhưng yaw=6.5° ngược 180°; xoay yaw về 186.5°
+1,L1,s01f01,3614,Car,TV1,TV3,3,E6,chinh,co,PL,"cam01 không có xe tại (7.85,-18.88); hộp nằm trên dải phân cách bê tông và biển báo giữa giao lộ"
+1,L1,s01f11,3630,Car,TV1,TV3,3,E2,chinh,co,K1,"K1 hạ z từ -0.95 xuống -1.39 khiến đỉnh hộp (-0.63) thấp hơn cụm điểm nóc (-0.62), mất 9/13 điểm; nâng z=-1.15, h=1.60 giữ đủ 13 điểm"
+1,L1,s01f21,3644,Car,TV1,TV3,3,E8,nhe,co,T,cam05 xe bị #3648 che khuất >80% thân nhưng occluded=0; bật occluded=1 theo R-ChillCungAi-3
+1,L1,s01f41,3707,Pedestrian,TV1,TV3,3,E6,chinh,co,PL,cam07 hộp nằm trên gốc cây/biển báo lề đường không có người; K1 hạ z=-0.33 gây chìm đáy -0.64 m thay vì xóa
+1,L1,s01f51,3732,Car,TV1,TV3,3,E3,chinh,co,T,"T hạ z=-1.13 giữ h=1.49 cắt mất 23/26 điểm nóc (z=-0.05) làm hộp chỉ còn 3 điểm; chỉnh h=1.85, z=-0.95 ôm đủ 26 điểm và chạm nền -1.88"
+1,L1,s01f51,3739,Cyclist,TV1,TV3,3,E6,chinh,co,PL,cam07 và đối chiếu s01f56 cho thấy cụm điểm đứng yên là xe đạp đỗ không người + thùng rác; K1 hạ z=-0.38 thay vì xóa
+1,L3,s01f06,5008,Car,TV3,TV4,2,E3,chinh,co,T,"T hạ z=-0.84 giữ h=1.50 cắt 40 điểm nóc (+0.31 m) và l=3.54 hơi ngắn; chỉnh h=1.78, z=-0.70, l=4.10"
+1,L3,s01f06,5102,Car,TV3,TV4,2,E3,chinh,co,T,"T hạ z=-1.50 giữ h=1.55 cắt 243 điểm nóc (-0.25 m); nâng h=1.95, z=-1.30 ôm trọn thân và chạm nền -2.35"
+1,L3,s01f26,5030,Car,TV3,TV4,2,E3,chinh,co,T,"cam06 xe MPV cao, hạ z=-1.30 giữ h=1.42 cắt 210 điểm nóc (-0.20 m); chỉnh h=1.82, z=-1.11 chạm nền -2.02"
+1,L3,s01f26,5031,Car,TV3,TV4,2,E2,chinh,co,T,"đáy hộp còn cao hơn nền ước lượng +0.55 m ở view Side; chỉnh z=-1.35, h=1.70 giữ điểm nóc -0.48 m"
+1,L3,s01f26,5036,Car,TV3,TV4,2,E3,chinh,co,T,"cam09 xe SUV, hạ z=-0.92 giữ h=1.44 cắt 101 điểm nóc (+0.08 m); chỉnh h=1.76, z=-0.78 chạm nền -1.66"
+1,L3,s01f36,5049,Car,TV3,TV4,2,E3,chinh,co,PL,"cam01 xe sedan thấp nhưng h=1.97 dư khoảng trống nóc 0.68 m; giảm h=1.45, z=-0.95 khớp mặt đường -1.68"
+1,L3,s01f46,5063,Car,TV3,TV4,2,E8,nhe,co,T,cam09 xe bị #5064 che khuất >50% thân nhưng occluded=0; bật occluded=1 theo R-ChillCungAi-3
+1,L3,s01f56,5084,Car,TV3,TV4,2,E8,nhe,co,T,cam09 xe bị #5082 che khuất >70% thân nhưng occluded=0; bật occluded=1 theo R-ChillCungAi-3
+1,L3,s01f26,5038,Cyclist,TV3,TV1,3,E2,chinh,co,PL,đáy lơ lửng +0.27 m so với nền -1.64 m ở view Side; hạ z từ -0.55 xuống -0.80
+1,L3,s01f26,5041,Cyclist,TV3,TV1,3,E2,chinh,co,PL,đáy lơ lửng +0.26 m so với nền -1.54 m ở view Side; hạ z từ -0.40 xuống -0.64
+1,L3,s01f36,5045,Car,TV3,TV1,3,E3,chinh,co,PL,"53 điểm nóc Mercedes nằm trên nắp hộp (-0.39 m); chỉnh h 1.44->1.56, z -1.11->-1.03 chạm nền -1.81"
+1,L3,s01f46,5076,Car,TV3,TV1,3,E2,chinh,co,PL,đáy lơ lửng +0.25 m so với mặt đường -1.84 m ở view Side; hạ z từ -0.85 xuống -1.07
+1,L3,s01f56,5078,Car,TV3,TV1,3,E2,chinh,co,PL,"đáy lơ lửng +0.22 m so với nền -1.81 m ở view Side; hạ z=-1.05, chỉnh h=1.50 ôm nóc"
+1,L3,s01f56,5082,Car,TV3,TV1,3,E2,chinh,co,PL,"đáy lơ lửng +0.22 m so với nền -1.79 m ở view Side; hạ z=-1.04, chỉnh h=1.48 ôm nóc"
