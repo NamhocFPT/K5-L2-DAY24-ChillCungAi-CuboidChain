@@ -67,7 +67,9 @@
 - Mức ghi `chinh` vì trục lệch đúng 90° (bảng mã lỗi: 30–90° là chính). Vòng 1 cùng loại lỗi được ghi `nang`; cần thống nhất khi tổng hợp.
 
 ### 2.4. Vòng 2 · K2 phần `L1`
-- *Đang chờ `r2_L1_K1.csv` (TV3).*
+- Kiểm 91 hộp của `r2_L1_K1.csv` (4 cờ `checks.py` còn lại đã có giải trình của K1) và quét 9 cụm điểm LiDAR cỡ người chưa có hộp trong 30 m, đối chiếu camera: không có vật bị sót.
+- Soi riêng `s01f51 #3737` (Pedestrian cạnh trạm xe đạp công cộng): ảnh gốc `cam07` thấy người đứng sau xe đạp nên giữ.
+- Không có sửa nào: `r2_L1_K2.csv` giống hệt `r2_L1_K1.csv`, 0 dòng audit lượt 3. Bản v1 của L1: 91 hộp, 4 cờ.
 
 ---
 
