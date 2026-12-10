@@ -1,5 +1,6 @@
 /local/
 /data/
+/Data-VF/
 /gold/
 /submission/
 /snapshots/
@@ -24,6 +25,12 @@ __pycache__/
 !/templates/audit_log_r1.csv
 !/templates/audit_log_r2.csv
 !/templates/cr_form.csv
+
+# Coach-provided VF data and generated local artifacts must never be committed.
+/Data-VF.zip
+/data/**
+/ket-qua/bev/
+/ket-qua/**/bev/
 
 # ket-qua/ is the submission folder: its tables, reports and slides are committed to the fork.
 # Raw VF data, camera images and BEV renders stay ignored by the rules above.
