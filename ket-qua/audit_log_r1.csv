@@ -45,3 +45,11 @@ round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi
 1,L3,s01f46,5076,Car,TV3,TV1,3,E2,chinh,co,PL,đáy lơ lửng +0.25 m so với mặt đường -1.84 m ở view Side; hạ z từ -0.85 xuống -1.07
 1,L3,s01f56,5078,Car,TV3,TV1,3,E2,chinh,co,PL,"đáy lơ lửng +0.22 m so với nền -1.81 m ở view Side; hạ z=-1.05, chỉnh h=1.50 ôm nóc"
 1,L3,s01f56,5082,Car,TV3,TV1,3,E2,chinh,co,PL,"đáy lơ lửng +0.22 m so với nền -1.79 m ở view Side; hạ z=-1.04, chỉnh h=1.48 ôm nóc"
+1,L2,s01f44,5557,Cyclist,TV2,TV3,2,E5,nang,co,PL,"người đi xe đạp làn phải cách 9,4 m chưa có hộp (cam07); đã thêm"
+1,L2,s01f44,5558,Cyclist,TV2,TV3,2,E5,nang,co,PL,"người đi xe đạp làn phải cách 11,1 m chưa có hộp (cam07); đã thêm"
+1,L2,s01f44,5559,Cyclist,TV2,TV3,2,E5,nang,co,PL,"người đi xe máy làn phải cách 13,7 m chưa có hộp (cam07); đã thêm"
+1,L2,s01f44,5560,Cyclist,TV2,TV3,2,E5,nang,co,PL,"người đi xe đạp làn phải cách 16,0 m chưa có hộp (cam07); đã thêm"
+1,L2,s01f44,5561,Cyclist,TV2,TV3,2,E5,nang,co,PL,"người đi xe đạp phía sau cách 20,2 m chưa có hộp (cam08); đã thêm"
+1,L2,s01f34,5509,Car,TV2,TV3,2,E6,chinh,co,PL,"hộp trên bụi cây bên trái cách 36,7 m (cam05); đã xóa"
+1,L2,s01f14,5562,Car,TV2,TV4,3,E5,chinh,co,K1,"K1 xóa hộp 5465 nhưng có xe thật bị che sau xe trắng cách 34,7 m (cam09), 27 điểm LiDAR; thêm lại, đáy chạm nền -1,73 m"
+1,L2,s01f34,5563,Car,TV2,TV4,3,E5,chinh,co,K1,"K1 xóa hộp 5509 nhưng có xe thật cách 36,7 m (cam05); thêm lại"
