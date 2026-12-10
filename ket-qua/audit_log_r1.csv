@@ -1,25 +1,25 @@
 round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu
-1,L1,s01f01,3605,Car,Nam,HoangAnh,2,E2,chinh,co,T,đáy lơ lửng ở view Side; lượt T lấy nhầm ngọn bồn cây làm mặt đất
-1,L1,s01f01,3612,Car,Nam,HoangAnh,2,E2,chinh,co,T,đáy lơ lửng ở view Side; lượt T lấy nhầm ngọn bồn cây làm mặt đất
-1,L1,s01f01,3751,Truck,Nam,HoangAnh,2,E5,chinh,co,PL,"cam03 xe tải thùng trắng ngược chiều ~40 m; cụm điểm rộng 2,2 m cao ~2,7 m dài ≥6 m; bật occluded vì bị sedan che"
-1,L1,s01f11,3625,Car,Nam,HoangAnh,2,E2,chinh,co,T,đáy lơ lửng ở view Side; lượt T lấy nhầm ngọn bồn cây làm mặt đất
-1,L1,s01f11,3627,Car,Nam,HoangAnh,2,E2,chinh,co,T,"đáy lơ lửng ~0,5 m ở view Side; hạ z từ -1,46 xuống -1,95"
-1,L1,s01f11,3630,Car,Nam,HoangAnh,2,E2,chinh,co,T,"đáy lơ lửng 0,3-0,7 m so với mặt làn ngược chiều thấp hơn, view Side"
-1,L1,s01f21,3644,Car,Nam,HoangAnh,2,E2,chinh,co,PL,"đáy lơ lửng 0,3-0,7 m so với mặt làn ngược chiều thấp hơn, view Side"
-1,L1,s01f21,3667,Car,Nam,HoangAnh,2,E6,chinh,co,PL,"bụi cây: cụm điểm đứng yên qua các frame, camera không thấy xe"
-1,L1,s01f31,3672,Car,Nam,HoangAnh,2,E2,chinh,co,PL,"đáy lơ lửng 0,3-0,7 m so với mặt làn ngược chiều thấp hơn, view Side"
-1,L1,s01f31,3674,Car,Nam,HoangAnh,2,E2,chinh,co,PL,"đáy lơ lửng 0,3-0,7 m so với mặt làn ngược chiều thấp hơn, view Side"
-1,L1,s01f31,3675,Cyclist,Nam,HoangAnh,2,E6,chinh,co,PL,cùng dải bụi cây x≈31 m và hình dạng giống hệt các hộp ma ở frame 4-5; camera không thấy người
-1,L1,s01f31,3676,Cyclist,Nam,HoangAnh,2,E6,chinh,co,PL,cùng dải bụi cây x≈31 m và hình dạng giống hệt các hộp ma ở frame 4-5; camera không thấy người
-1,L1,s01f31,3685,Cyclist,Nam,HoangAnh,2,E6,chinh,co,PL,cùng dải bụi cây x≈31 m và hình dạng giống hệt các hộp ma ở frame 4-5; camera không thấy người
-1,L1,s01f31,3687,Pedestrian,Nam,HoangAnh,2,E6,chinh,co,PL,cùng dải bụi cây x≈31 m và hình dạng giống hệt các hộp ma ở frame 4-5; camera không thấy người
-1,L1,s01f41,3700,Cyclist,Nam,HoangAnh,2,E6,chinh,co,PL,"cụm điểm đứng yên giữa frame 4-5 (ego nhích 0,2 m) trong khi người đạp xe thật đã rời chỗ; camera không thấy người; là bụi cây dải x≈31 m"
-1,L1,s01f41,3707,Pedestrian,Nam,HoangAnh,2,E2,chinh,co,T,đáy lơ lửng ở view Side; lượt T lấy nhầm ngọn bồn cây làm mặt đất
-1,L1,s01f41,3708,Cyclist,Nam,HoangAnh,2,E6,chinh,co,PL,"cụm điểm đứng yên giữa frame 4-5 (ego nhích 0,2 m) trong khi người đạp xe thật đã rời chỗ; camera không thấy người; là bụi cây dải x≈31 m"
-1,L1,s01f41,3709,Cyclist,Nam,HoangAnh,2,E6,chinh,co,T,"cụm điểm đứng yên giữa frame 4-5 (ego nhích 0,2 m) trong khi người đạp xe thật đã rời chỗ; camera không thấy người; là bụi cây dải x≈31 m"
-1,L1,s01f41,3710,Cyclist,Nam,HoangAnh,2,E6,chinh,co,PL,"cụm điểm đứng yên giữa frame 4-5 (ego nhích 0,2 m) trong khi người đạp xe thật đã rời chỗ; camera không thấy người; là bụi cây dải x≈31 m"
-1,L1,s01f51,3728,Car,Nam,HoangAnh,2,E2,chinh,co,T,"đáy lơ lửng ~0,4 m ở view Side; hạ z xuống -1,87, chỉnh h 1,32->1,5 cho khớp nóc"
-1,L1,s01f51,3733,Cyclist,Nam,HoangAnh,2,E6,chinh,co,PL,"cụm điểm đứng yên giữa frame 4-5 (ego nhích 0,2 m) trong khi người đạp xe thật đã rời chỗ; camera không thấy người; là bụi cây dải x≈31 m"
-1,L1,s01f51,3735,Cyclist,Nam,HoangAnh,2,E6,chinh,co,PL,"cụm điểm đứng yên giữa frame 4-5 (ego nhích 0,2 m) trong khi người đạp xe thật đã rời chỗ; camera không thấy người; là bụi cây dải x≈31 m"
-1,L1,s01f51,3739,Cyclist,Nam,HoangAnh,2,E2,chinh,co,PL,"đáy lơ lửng 0,3-0,7 m so với mặt làn ngược chiều thấp hơn, view Side"
-1,L1,s01f51,3740,Cyclist,Nam,HoangAnh,2,E6,chinh,co,PL,"cụm điểm đứng yên giữa frame 4-5 (ego nhích 0,2 m) trong khi người đạp xe thật đã rời chỗ; camera không thấy người; là bụi cây dải x≈31 m"
+1,L1,s01f01,3605,Car,TV1,TV2,2,E2,chinh,co,T,đáy lơ lửng ở view Side; lượt T lấy nhầm ngọn bồn cây làm mặt đất
+1,L1,s01f01,3612,Car,TV1,TV2,2,E2,chinh,co,T,đáy lơ lửng ở view Side; lượt T lấy nhầm ngọn bồn cây làm mặt đất
+1,L1,s01f01,3751,Truck,TV1,TV2,2,E5,chinh,co,PL,"cam03 xe tải thùng trắng ngược chiều ~40 m; cụm điểm rộng 2,2 m cao ~2,7 m dài ≥6 m; bật occluded vì bị sedan che"
+1,L1,s01f11,3625,Car,TV1,TV2,2,E2,chinh,co,T,đáy lơ lửng ở view Side; lượt T lấy nhầm ngọn bồn cây làm mặt đất
+1,L1,s01f11,3627,Car,TV1,TV2,2,E2,chinh,co,T,"đáy lơ lửng ~0,5 m ở view Side; hạ z từ -1,46 xuống -1,95"
+1,L1,s01f11,3630,Car,TV1,TV2,2,E2,chinh,co,T,"đáy lơ lửng 0,3-0,7 m so với mặt làn ngược chiều thấp hơn, view Side"
+1,L1,s01f21,3644,Car,TV1,TV2,2,E2,chinh,co,PL,"đáy lơ lửng 0,3-0,7 m so với mặt làn ngược chiều thấp hơn, view Side"
+1,L1,s01f21,3667,Car,TV1,TV2,2,E6,chinh,co,PL,"bụi cây: cụm điểm đứng yên qua các frame, camera không thấy xe"
+1,L1,s01f31,3672,Car,TV1,TV2,2,E2,chinh,co,PL,"đáy lơ lửng 0,3-0,7 m so với mặt làn ngược chiều thấp hơn, view Side"
+1,L1,s01f31,3674,Car,TV1,TV2,2,E2,chinh,co,PL,"đáy lơ lửng 0,3-0,7 m so với mặt làn ngược chiều thấp hơn, view Side"
+1,L1,s01f31,3675,Cyclist,TV1,TV2,2,E6,chinh,co,PL,cùng dải bụi cây x≈31 m và hình dạng giống hệt các hộp ma ở frame 4-5; camera không thấy người
+1,L1,s01f31,3676,Cyclist,TV1,TV2,2,E6,chinh,co,PL,cùng dải bụi cây x≈31 m và hình dạng giống hệt các hộp ma ở frame 4-5; camera không thấy người
+1,L1,s01f31,3685,Cyclist,TV1,TV2,2,E6,chinh,co,PL,cùng dải bụi cây x≈31 m và hình dạng giống hệt các hộp ma ở frame 4-5; camera không thấy người
+1,L1,s01f31,3687,Pedestrian,TV1,TV2,2,E6,chinh,co,PL,cùng dải bụi cây x≈31 m và hình dạng giống hệt các hộp ma ở frame 4-5; camera không thấy người
+1,L1,s01f41,3700,Cyclist,TV1,TV2,2,E6,chinh,co,PL,"cụm điểm đứng yên giữa frame 4-5 (ego nhích 0,2 m) trong khi người đạp xe thật đã rời chỗ; camera không thấy người; là bụi cây dải x≈31 m"
+1,L1,s01f41,3707,Pedestrian,TV1,TV2,2,E2,chinh,co,T,đáy lơ lửng ở view Side; lượt T lấy nhầm ngọn bồn cây làm mặt đất
+1,L1,s01f41,3708,Cyclist,TV1,TV2,2,E6,chinh,co,PL,"cụm điểm đứng yên giữa frame 4-5 (ego nhích 0,2 m) trong khi người đạp xe thật đã rời chỗ; camera không thấy người; là bụi cây dải x≈31 m"
+1,L1,s01f41,3709,Cyclist,TV1,TV2,2,E6,chinh,co,T,"cụm điểm đứng yên giữa frame 4-5 (ego nhích 0,2 m) trong khi người đạp xe thật đã rời chỗ; camera không thấy người; là bụi cây dải x≈31 m"
+1,L1,s01f41,3710,Cyclist,TV1,TV2,2,E6,chinh,co,PL,"cụm điểm đứng yên giữa frame 4-5 (ego nhích 0,2 m) trong khi người đạp xe thật đã rời chỗ; camera không thấy người; là bụi cây dải x≈31 m"
+1,L1,s01f51,3728,Car,TV1,TV2,2,E2,chinh,co,T,"đáy lơ lửng ~0,4 m ở view Side; hạ z xuống -1,87, chỉnh h 1,32->1,5 cho khớp nóc"
+1,L1,s01f51,3733,Cyclist,TV1,TV2,2,E6,chinh,co,PL,"cụm điểm đứng yên giữa frame 4-5 (ego nhích 0,2 m) trong khi người đạp xe thật đã rời chỗ; camera không thấy người; là bụi cây dải x≈31 m"
+1,L1,s01f51,3735,Cyclist,TV1,TV2,2,E6,chinh,co,PL,"cụm điểm đứng yên giữa frame 4-5 (ego nhích 0,2 m) trong khi người đạp xe thật đã rời chỗ; camera không thấy người; là bụi cây dải x≈31 m"
+1,L1,s01f51,3739,Cyclist,TV1,TV2,2,E2,chinh,co,PL,"đáy lơ lửng 0,3-0,7 m so với mặt làn ngược chiều thấp hơn, view Side"
+1,L1,s01f51,3740,Cyclist,TV1,TV2,2,E6,chinh,co,PL,"cụm điểm đứng yên giữa frame 4-5 (ego nhích 0,2 m) trong khi người đạp xe thật đã rời chỗ; camera không thấy người; là bụi cây dải x≈31 m"

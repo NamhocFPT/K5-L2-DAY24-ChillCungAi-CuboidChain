@@ -22,6 +22,12 @@
 | L3 | s01f06 s01f16 s01f26 s01f36 s01f46 s01f56 | TV3 | TV4 | TV1 |
 | L4 | s01f09 s01f19 s01f29 s01f39 s01f49 s01f59 | TV4 | TV1 | TV2 |
 
+## Ghi chú pre-label và snapshot
+
+- L2 (task CVAT 38): pre-label PointPillars (`best_config.json` Day 14) đã lọc hộp ma (xe ego, Cyclist dọc hàng rào, điểm tin cậy thấp, xe lơ lửng) và chuẩn hóa hướng phương tiện về `-y`: 209 → 109 hộp.
+- `r0_L2.csv` lấy từ chính file pre-label đã nạp vào task 38, vì snapshot r0 chưa được xuất từ CVAT trước khi tác giả sửa.
+- Chi phí sửa L2 lượt T (r0 → r1_T): 18,6 (xóa 27, thêm 8, sửa 5; giữ 77); vẽ từ đầu 90 → tiết kiệm 79,3%.
+
 ## Vai phụ trách
 
 | Trách nhiệm | Thành viên |
