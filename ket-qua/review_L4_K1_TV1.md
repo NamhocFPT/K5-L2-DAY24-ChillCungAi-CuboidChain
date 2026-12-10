@@ -7,10 +7,13 @@
 - Người kiểm K1: TV1 (`Nam`)
 - Máy/CVAT: CVAT local trên máy tác giả TV4; K1 review trực tiếp trên Job 13
 - Frame: `s01f09`, `s01f19`, `s01f29`, `s01f39`, `s01f49`, `s01f59`
+- Snapshot pre-label gốc: `r0_L4.csv` (82 cuboid, trước khi chỉnh sửa)
 - Bản trước review: `r1_L4_T.csv` (98 cuboid)
 - Bản sau review cần xuất từ CVAT: `r1_L4_K1.csv`
 
 ## Kết quả định lượng trước K1
+
+`r0_L4.csv` là snapshot nhãn gợi ý PointPillars ngay sau khi nạp vào CVAT. Sau quá trình TV4 hoàn thiện nhãn, bản đưa sang TV1 review là `r1_L4_T.csv` với 98 cuboid.
 
 | Nội dung | Giá trị |
 |---|---:|
