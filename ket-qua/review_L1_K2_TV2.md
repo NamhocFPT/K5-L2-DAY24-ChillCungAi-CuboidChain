@@ -1,4 +1,4 @@
-# Review L1 vòng 2 · K2 là TV2 (Dự thảo chờ K2 xác nhận)
+# Review L1 vòng 2 · K2 là TV2 
 
 ## Phạm vi
 
