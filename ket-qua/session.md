@@ -31,6 +31,7 @@
 - L4: bản `r1_L4_T` đầu tiên lệch 1 frame (gán trên file idx 8, 18, …, 58); TV4 đã tạo lại task (Job 13) và xuất lại. Quy ước: `s01fXX = sorted(lidar/*.bin)[XX]`, đếm từ 0.
 - L4: `r1_L4_K1.csv` và bản `r1_L4_K2.csv` đầu (thêm 2 Pedestrian) do TV4 xuất từ CVAT trên máy mình. K2 (TV2) sửa tiếp trực tiếp trên `r1_L4_K2.csv`, không qua CVAT vì task nằm trên máy TV4: 94 hộp có l < w được đổi chỗ l/w và xoay yaw −90° (giữ nguyên tâm, z, h, footprint; #1197 đặt +y theo làn ngược chiều). `checks.py`: 126 → 21 cờ. Ghi 96 dòng audit lượt 3 (E1 ×94, E5 ×2). CVAT Job 13 chưa có các sửa này; vòng 2 cần nạp lại từ `r1_L4_K2.csv`.
 - L2 vòng 2: task CVAT 38 nằm trên máy TV2. Lượt T (TV2) và K1 (TV4) đều chạy trên CVAT máy TV2; các sửa được đề xuất bằng công cụ hỗ trợ (đối chiếu điểm LiDAR và ảnh camera), người phụ trách lượt xác nhận rồi ghi vào CVAT. Cổng QC `checks.py`: r1_L2_K2 32 cờ → r2_L2_T 20 cờ → r2_L2_K1 18 cờ → r2_L2_K2 17 cờ. K2 (TV3) cũng chạy trên CVAT máy TV2, thêm quét cụm điểm LiDAR chưa có hộp trong 30 m để tìm vật bị sót (E5). `r2_L2_K2.csv` là bản v1 của L2.
+- L4 vòng 2: `r2_L4_T` được làm từ bản vòng 1 trước khi sửa (`r1_L4_K1` + 2 Pedestrian), không từ `r1_L4_K2`, nên 94 hộp lại đổi chỗ l/w (`checks.py` 126 cờ). `r2_L4_K1.csv` do TV4 tự xuất, giống hệt T. TV4 giữ cách đặt hướng này; K2 (TV1) không đổi. K1 (TV2) ghi 94 dòng E1 `da_sua = khong` theo guideline_v1 R-ChillCungAi-1, không sửa snapshot; chờ Guideline owner/coach chốt.
 
 ## Vai phụ trách
 
